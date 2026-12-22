@@ -71,6 +71,31 @@ header h1{
   margin: 0;
   top: 0;
 }
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  a {
+    padding: 0.65rem 1.4rem;
+    color: var(--texto-fuerte);
+    font-weight: 700;
+    border: 1px solid var(--borde-fuerte);
+    border-radius: 10px;
+
+    &:hover { background: var(--superficie-activa); }
+    &:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+  }
+
+  a.principal {
+    color: #fff;
+    background: #d60042;
+    border-color: #d60042;
+
+    &:hover { background: #b80039; }
+  }
+}
+
 main{
   padding: 1em;
 }

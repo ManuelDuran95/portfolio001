@@ -10,6 +10,10 @@ import Typewriter from 't-writer.js';
     standalone: false
 })
 export class View1Component implements OnInit {
+  readonly tecnologias = [
+    'Java', 'Spring Boot', 'Angular', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'SQL', 'Git', 'Google Cloud', 'AWS'
+  ];
+
   ngOnInit(): void {
     const target = document.querySelector('.tw');
     const options = {
@@ -27,7 +31,7 @@ export class View1Component implements OnInit {
         $localize`:@@home.role3:Professional Coder`,
         $localize`:@@home.role4:Java Developer`,
         $localize`:@@home.role5:Angular Dev`,
-        $localize`:@@home.role6:DevOps Junior`
+        $localize`:@@home.role6:DevOps Engineer`
       )
       .start();
   }

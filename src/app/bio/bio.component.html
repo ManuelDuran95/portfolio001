@@ -1,75 +1,32 @@
-<div class="container">
-  <div class="row">
-    <div class="col-md-12">
-      <h1 class="text-center" i18n="@@bio.title">Bio</h1>
+<article class="bio">
+  <h1 i18n="@@bio.title">Bio</h1>
+
+  <p class="entrada" i18n="@@bio.lead">I'm Manuel Durán, a software developer from El Salvador. I build web applications with Java and Angular, and I know the cloud infrastructure they run on.</p>
+
+  <section class="con-foto" data-aos="fade-up">
+    <div>
+      <h2 i18n="@@bio.workTitle">What I do</h2>
+      <p i18n="@@bio.work">I currently work as a Java Developer at Serfinsa. Before that, I spent two years at TELUS Digital helping Google Cloud customers diagnose and fix problems in services such as Cloud Run and App Engine. That taught me to think about how software is deployed, monitored and supported, not only about the code.</p>
+      <p i18n="@@bio.stack">On the front end I work mainly with Angular and TypeScript; on the back end, with Java, Spring and SQL databases. I have also used React, Node.js, C# and .NET Core, as well as AWS and Google Cloud.</p>
     </div>
-  </div>
-  <div class="row">
-    <div class="col-md-12 mt-3">
-      <p data-aos="fade-up" i18n="@@bio.p1">
-        Hello! I'm Manuel Durán, a Computer Science Engineer from Don Bosco
-        University of El Salvador, with an innate passion for software
-        development. Throughout my life, I've accumulated numerous experiences
-        that have contributed to my personal and professional growth. With a
-        solid background in computer science, I've played key roles, primarily
-        in web development, spanning both Frontend and Backend, as well as cloud
-        infrastructure. My focus is on creating robust and efficient
-        technological solutions that address the specific challenges of my
-        clients and users.
-      </p>
-      <br />
-      <div>
-        <img class="fotodev" src="assets/img/dev.jpg" alt=""  data-aos="fade-up"/>
-      </div>
-      <p data-aos="fade-up" i18n="@@bio.p2">
-        My skills for developing web applications include technologies such as
-        Java, C#, JavaScript, TypeScript, HTML, CSS, and SQL, as well as
-        frameworks like Angular, React, Node.js, Spring (Java), and .NET Core.
-        My experience in implementing and managing cloud infrastructure, using
-        platforms such as Amazon Web Services and Google Cloud Platform, has
-        been essential for optimizing the performance and scalability of the
-        projects I have been involved in.
-      </p>
-      <br />
-      <p data-aos="fade-up" i18n="@@bio.p3">
-        I firmly believe that the combination of innovation, collaboration, and
-        commitment is fundamental to success in the technological field. Valuing
-        constant innovation and teamwork, my goal is to use my technical and
-        creative skills to design and develop innovative and efficient web
-        solutions. I am seeking opportunities to work in a dynamic environment
-        where I can collaborate with a talented team to create the most
-        effective solutions.
-      </p>
-      <br />
-      <p data-aos="fade-up" i18n="@@bio.p4">
-        I graduated from Don Bosco University with a degree in Computer Science
-        Engineering. During my time at university, I participated in software
-        development projects using C#, which helped me enhance my programming
-        skills. Additionally, I contributed to the creation of a community
-        assistance control system.
-      </p>
-      <br />
-      <p data-aos="fade-up" i18n="@@bio.p5">
-        Outside of my professional life, I consider myself a cheerful and
-        fun-loving person who enjoys helping others. I love riding bicycles,
-        especially mountain biking (MTB), and I have a passion for aquascaping.
-        I find inspiration in hiking trails and engaging in conversations with
-        others.
-      </p>
-      <br>
-      <div class="contenedorImg">
-        <img class="fotodev" src="assets/img/foto2.jpg" alt="" data-aos="fade-up">
-     
-      </div>
-       <br />
-      <p data-aos="fade-up" i18n="@@bio.p6">
-        Looking towards the future, I am excited about finding a workplace where
-        I can continue to grow personally and professionally, and eventually
-        establish my own software company. I plan to continue studying the new
-        tools that technology may offer me to achieve my goals and dreams.
-      </p>
-      <br />
-      <p class="text-center" i18n="@@bio.thanks">Thank you for visiting my website!</p>
+    <img src="assets/img/dev.jpg" width="1468" height="980" alt="">
+  </section>
+
+  <section data-aos="fade-up">
+    <h2 i18n="@@bio.pathTitle">How I got here</h2>
+    <p i18n="@@bio.path">I studied Computer Science Engineering at Don Bosco University, where I started building software with C#. In 2021 I developed a system for the Municipality of Soyapango to track the aid it delivered to the community. Since then I have worked as an Angular developer, DevOps engineer, full stack developer and cloud support engineer.</p>
+  </section>
+
+  <section class="con-foto" data-aos="fade-up">
+    <div>
+      <h2 i18n="@@bio.freeTitle">Away from the keyboard</h2>
+      <p i18n="@@bio.free">You will probably find me mountain biking, walking a trail or working on an aquarium: I'm passionate about aquascaping, the art of designing underwater landscapes. I also enjoy helping others and a good conversation.</p>
     </div>
+    <img src="assets/img/foto2.jpg" width="768" height="768" alt="Mountain biker riding down a forest trail" i18n-alt="@@bio.freePhoto">
+  </section>
+
+  <div class="cta">
+    <a class="principal" routerLink="/projects" i18n="@@bio.projectsLink">See my projects</a>
+    <a routerLink="/contacto" i18n="@@bio.contactLink">Get in touch</a>
   </div>
-</div>
+</article>

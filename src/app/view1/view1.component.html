@@ -1,64 +1,34 @@
-<div class="container" >
-  <br />
-  <h1>
-    <span i18n="@@home.hi">Hi, I'm</span> <br />
-    <span class="nombre">Manuel Durán</span> <br />
-    <span i18n="@@home.a">a</span> <br />
-    <span class="tw"></span>
-  </h1>
-
-  <div class="parrafo1" data-aos="fade-down" >
-    <p i18n="@@home.p1">
-      I am deeply passionate about crafting and advancing web applications.
-      Continuously seeking fresh challenges and embracing the opportunity to
-      learn cutting-edge technologies, I thrive on pushing my boundaries.
-    </p>
-    <p i18n="@@home.p2">
-      My ultimate objective is to secure a position in a dynamic company where I
-      can foster both professional and personal growth. I am eager to leverage
-      my expertise and experience to make meaningful contributions to the
-      organization.
-    </p>
-
-    <div class="listas" data-aos="fade-up"  >
-      <p i18n="@@home.p3">Key Proficiencies:</p>
-      <div class="listp1" >
-        <ul>
-          <li>Java</li>
-          <li>Spring Boot</li>
-          <li>Angular</li>
-          <li>HTML5</li>
-        </ul>
-      </div>
-      <div class="listp2" >
-        <ul>
-          <li>CSS3</li>
-          <li>JavaScript</li>
-
-          <li>SQL</li>
-          <li>Git</li>
-        </ul>
+<div class="inicio">
+  <section class="portada">
+    <div>
+      <h1>
+        <span class="saludo" i18n="@@home.hi">Hi, I'm</span>
+        Manuel Durán
+      </h1>
+      <!-- Animación decorativa: la presentación de abajo ya dice lo mismo -->
+      <p class="rol" aria-hidden="true"><span class="tw"></span></p>
+      <p class="entrada" i18n="@@home.intro">I build web applications with Java and Angular, from the user interface to the API and the cloud services behind them.</p>
+      <div class="cta">
+        <a class="principal" routerLink="/projects" i18n="@@home.projectsLink">See my projects</a>
+        <a routerLink="/resume" i18n="@@home.resumeLink">View my resume</a>
       </div>
     </div>
-    <div class="spacer1"></div>
-    <div data-aos="fade-up" style="display: block; width: 100%; margin-top: 10px">
-      <p i18n="@@home.p4">
-        These skills, combined with my commitment to ongoing learning, position
-        me as a dedicated and versatile professional ready to tackle the
-        evolving landscape of web development.
-      </p>
-    </div>
-  </div>
-  <br />
+    <img src="assets/img/fotoperfil1.webp" width="600" height="960" alt="Profile photo" i18n-alt="@@home.photo">
+  </section>
 
-  <div class="tarjeta">
-    <div class="card">
-      <img src="assets/img/fotoperfil1.webp" alt="Profile photo" i18n-alt="@@home.photo" />
-    </div>
-  </div>
-  <br />
-  <div class="socialNets">
-    <app-socialnetworks></app-socialnetworks>
-  </div>
-  <br />
+  <section data-aos="fade-up">
+    <h2 i18n="@@home.goalTitle">My goal</h2>
+    <p i18n="@@home.goal">To keep growing as a developer, learning new technologies and taking on new challenges with every project.</p>
+  </section>
+
+  <section data-aos="fade-up">
+    <h2 i18n="@@home.skillsTitle">What I work with</h2>
+    <ul class="tecnologias">
+      @for (tecnologia of tecnologias; track tecnologia) {
+        <li>{{ tecnologia }}</li>
+      }
+    </ul>
+  </section>
+
+  <app-socialnetworks></app-socialnetworks>
 </div>

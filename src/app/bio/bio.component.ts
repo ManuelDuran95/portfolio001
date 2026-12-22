@@ -1,13 +1,11 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
-    selector: 'app-bio',
-    templateUrl: './bio.component.html',
-    styleUrl: './bio.component.scss',
-    changeDetection: ChangeDetectionStrategy.Eager
+  selector: 'app-bio',
+  imports: [RouterLink],
+  templateUrl: './bio.component.html',
+  styleUrl: './bio.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager
 })
-export class BioComponent {
-  
-
-
-}
+export class BioComponent {}
