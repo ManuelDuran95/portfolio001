@@ -21,9 +21,9 @@ input,
 textarea {
   width: 100%;
   padding: 0.7rem 0.9rem;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--texto-fuerte);
+  background: var(--superficie);
+  border: 1px solid var(--borde-fuerte);
   border-radius: 10px;
 
   &:focus {
@@ -32,14 +32,14 @@ textarea {
   }
 
   &[aria-invalid='true'] {
-    border-color: #ff8a8a;
+    border-color: var(--error);
   }
 }
 
 .error {
   display: block;
   min-height: 1.4em;
-  color: #ff9c9c;
+  color: var(--error);
 }
 
 button {
@@ -56,7 +56,7 @@ button {
   }
 
   &:focus-visible {
-    outline: 2px solid #fff;
+    outline: 2px solid var(--texto-fuerte);
     outline-offset: 2px;
   }
 
@@ -69,6 +69,6 @@ button {
   min-height: 3rem;
   margin-top: 1rem;
 
-  .ok { color: #7ee2a8; }
-  .fallo { color: #ff9c9c; }
+  .ok { color: var(--exito); }
+  .fallo { color: var(--error); }
 }

@@ -31,7 +31,8 @@
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
-              "zone.js"
+              "zone.js",
+              "@angular/localize/init"
             ],
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
@@ -48,7 +49,6 @@
             ],
             "styles": [
               "node_modules/bootstrap/dist/css/bootstrap-reboot.min.css",
-              "node_modules/bootstrap/dist/css/bootstrap-grid.min.css",
               "src/styles.scss",
               "node_modules/ngx-spinner/animations/ball-scale-multiple.css",
               "node_modules/aos/dist/aos.css"
@@ -57,7 +57,8 @@
             "allowedCommonJsDependencies": [
               "aos",
               "t-writer.js"
-            ]
+            ],
+            "i18nMissingTranslation": "error"
           },
           "configurations": {
             "production": {
@@ -69,7 +70,7 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "2kb",
+                  "maximumWarning": "3kb",
                   "maximumError": "4kb"
                 }
               ],
@@ -79,12 +80,18 @@
                   "replace": "src/environments/environment.ts",
                   "with": "src/environments/environment.prod.ts"
                 }
-              ]
+              ],
+              "localize": true
             },
             "development": {
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "es": {
+              "localize": [
+                "es"
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -100,6 +107,10 @@
             },
             "development": {
               "buildTarget": "portafolio001:build:development"
+            },
+            "es": {
+              "buildTarget": "portafolio001:build:development,es",
+              "port": 4201
             }
           },
           "defaultConfiguration": "development"
@@ -115,7 +126,8 @@
           "options": {
             "polyfills": [
               "zone.js",
-              "zone.js/testing"
+              "zone.js/testing",
+              "@angular/localize/init"
             ],
             "tsConfig": "tsconfig.spec.json",
             "inlineStyleLanguage": "scss",
@@ -127,6 +139,18 @@
               "src/styles.scss"
             ],
             "scripts": []
+          }
+        }
+      },
+      "i18n": {
+        "sourceLocale": {
+          "code": "en-US",
+          "subPath": ""
+        },
+        "locales": {
+          "es": {
+            "translation": "src/locale/messages.es.json",
+            "subPath": "es"
           }
         }
       }

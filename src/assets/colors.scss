@@ -1,7 +1,6 @@
-// variables.scss
-
-$color-primario: #babd8d; // Puedes asignar cualquier color que desees
-$color-subtitulos: rgb(255 1 79);
-$color-titulos: rgb(255 1 79);
-$color-parrafo: #bbbec1;
-$color-fondo: rgb(33 36 40);
+// Los valores de cada tema están en src/styles.scss
+$color-primario: var(--primario);
+$color-subtitulos: var(--acento);
+$color-titulos: var(--acento);
+$color-parrafo: var(--texto);
+$color-fondo: var(--fondo);

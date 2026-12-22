@@ -1,6 +1,42 @@
 /* You can add global styles to this file, and also import other style files */
 @use 'assets/colors.scss' as *;
 @use 'bootstrap-parts';
+:root {
+  color-scheme: dark;
+  --fondo: rgb(33 36 40);
+  --texto: #bbbec1;
+  --texto-fuerte: #fff;
+  --primario: #babd8d;
+  --acento: rgb(255 1 79);
+  --acento-suave: rgb(255 1 79 / 0.25);
+  --barra: rgb(33 36 40 / 0.88);
+  --superficie: rgb(255 255 255 / 0.05);
+  --superficie-activa: rgb(255 255 255 / 0.1);
+  --borde: rgb(255 255 255 / 0.12);
+  --borde-fuerte: rgb(255 255 255 / 0.35);
+  --sombra: rgb(0 0 0 / 0.5);
+  --error: #ff9c9c;
+  --exito: #7ee2a8;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --fondo: #f7f7f9;
+  --texto: #43474d;
+  --texto-fuerte: #16181b;
+  --primario: #5d6030;
+  --acento: #c4003a;
+  --acento-suave: rgb(196 0 58 / 0.12);
+  --barra: rgb(255 255 255 / 0.88);
+  --superficie: #fff;
+  --superficie-activa: rgb(0 0 0 / 0.06);
+  --borde: rgb(0 0 0 / 0.14);
+  --borde-fuerte: rgb(0 0 0 / 0.45);
+  --sombra: rgb(0 0 0 / 0.18);
+  --error: #b3261e;
+  --exito: #146c43;
+}
+
 body {
   font-family: 'EBGaramond';
   margin: 0;
@@ -28,7 +64,7 @@ header{
   color:white;
   padding: 1em;
   font-size: 1em;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.7); // Puedes ajustar el color y la intensidad del resplandor según tu diseño
+  box-shadow: 0 0 10px var(--sombra);
 }
 header h1{
   font-size: 1.65em;
@@ -51,7 +87,7 @@ main p{
 
 /* Track */
 ::-webkit-scrollbar-track {
-  background-color: #f1f1f1; /* Change to your desired background color */
+  background-color: var(--fondo);
 }
 
 /* Handle */

@@ -1,3 +1,72 @@
-h2{
-    color: red;
+@use '../../assets/colors.scss' as *;
+
+.container { max-width: 860px; }
+
+h1 { text-align: center; }
+
+h2 {
+  margin: 2rem 0 1.25rem;
+  color: var(--texto-fuerte);
+  font-weight: 700;
+}
+
+h3 {
+  margin: 0;
+  color: $color-titulos;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+strong { color: var(--texto-fuerte); }
+
+.linea {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 2px solid var(--borde-fuerte);
+
+  > li {
+    position: relative;
+    padding: 0 0 2rem 1.75rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0.4rem;
+      left: -8px;
+      width: 14px;
+      height: 14px;
+      background: $color-titulos;
+      border-radius: 50%;
+    }
+  }
+}
+
+.fechas,
+.empresa { margin-bottom: 0.25rem; }
+
+.fechas { font-size: 1rem; }
+
+.tareas {
+  margin: 0.5rem 0;
+  padding-left: 1.2rem;
+  color: $color-parrafo;
+  font-size: 1.1rem;
+}
+
+.tecnologias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.15rem 0.7rem;
+    color: var(--texto-fuerte);
+    font-size: 0.95rem;
+    background: var(--acento-suave);
+    border-radius: 999px;
+  }
 }

@@ -14,20 +14,20 @@ export class View1Component implements OnInit {
     const target = document.querySelector('.tw');
     const options = {
       loop: true,
-      typeColor: '#bbbec1',
-      cursorColor: '#bbbec1',
+      typeColor: 'var(--texto)',
+      cursorColor: 'var(--texto)',
       deleteSpeed: 90
     };
 
     new Typewriter(target, options)
       .strings(
         600,
-        'Full Stack Developer',
-        'Web Developer',
-        'Professional Coder',
-        'Java Developer',
-        'Angular Dev',
-        'DevOps Junior'
+        $localize`:@@home.role1:Full Stack Developer`,
+        $localize`:@@home.role2:Web Developer`,
+        $localize`:@@home.role3:Professional Coder`,
+        $localize`:@@home.role4:Java Developer`,
+        $localize`:@@home.role5:Angular Dev`,
+        $localize`:@@home.role6:DevOps Junior`
       )
       .start();
   }

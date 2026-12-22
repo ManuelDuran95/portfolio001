@@ -48,8 +48,8 @@ describe('ContactoComponent', () => {
     escribir('name', '   ');
     enviar();
     http.expectNone(url);
-    expect(el.textContent).toContain('Escribe un correo válido');
-    expect(el.textContent).toContain('Escribe tu nombre');
+    expect(el.textContent).toContain('Enter a valid email');
+    expect(el.textContent).toContain('Enter your name');
   });
 
   it('should post the message, block double submits and clear the form', async () => {
@@ -63,7 +63,7 @@ describe('ContactoComponent', () => {
     req.flush('');
     fixture.detectChanges();
     await fixture.whenStable();
-    expect(el.textContent).toContain('Tu mensaje se ha enviado');
+    expect(el.textContent).toContain('Your message has been sent');
     expect(el.querySelector<HTMLInputElement>('#email')!.value).toBe('');
   });
 
@@ -72,7 +72,7 @@ describe('ContactoComponent', () => {
     enviar();
     http.expectOne(url).flush('fallo', { status: 500, statusText: 'Server Error' });
     fixture.detectChanges();
-    expect(el.textContent).toContain('No se pudo enviar');
+    expect(el.textContent).toContain('could not be sent');
     expect(el.querySelector<HTMLInputElement>('#email')!.value).toBe('ana@example.com');
   });
 });

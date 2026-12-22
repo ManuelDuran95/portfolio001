@@ -5,9 +5,9 @@ header {
   inset: 0 0 auto;
   z-index: 1000;
   padding: 0;
-  background: rgba($color-fondo, 0.88);
+  background: var(--barra);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--borde);
   box-shadow: none;
 }
 
@@ -31,7 +31,7 @@ button:focus-visible {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  color: #fff;
+  color: var(--texto-fuerte);
   font-size: 1.4rem;
   font-weight: 700;
 
@@ -56,13 +56,39 @@ nav a {
   transition: color 0.2s, background 0.2s;
 
   &:hover {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.08);
+    color: var(--texto-fuerte);
+    background: var(--superficie-activa);
   }
 
   &.activo {
-    color: #fff;
-    background: rgba($color-titulos, 0.28);
+    color: var(--texto-fuerte);
+    background: var(--acento-suave);
+  }
+}
+
+nav { margin-left: auto; }
+
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 0.5rem;
+}
+
+.accion {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: $color-parrafo;
+  font-weight: 700;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+
+  &:hover {
+    color: var(--texto-fuerte);
+    background: var(--superficie-activa);
   }
 }
 
@@ -79,7 +105,7 @@ nav a {
     display: block;
     height: 2px;
     margin: 5px 0;
-    background: #fff;
+    background: var(--texto-fuerte);
     transition: transform 0.25s, opacity 0.25s;
   }
 
@@ -88,7 +114,7 @@ nav a {
   &.abierto span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 899.98px) {
   .boton-menu { display: block; }
 
   nav {
@@ -96,7 +122,7 @@ nav a {
     inset: 100% 0 auto;
     padding: 0.75rem 1rem 1rem;
     background: $color-fondo;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid var(--borde);
     // visibility saca los enlaces cerrados del orden de tabulación
     visibility: hidden;
     opacity: 0;

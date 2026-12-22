@@ -7,7 +7,9 @@ const routes: Routes = [
   { path: 'projects', loadComponent: () => import('./projects/projects.component').then(m => m.ProjectsComponent) },
   { path: 'bio', loadComponent: () => import('./bio/bio.component').then(m => m.BioComponent) },
   { path: 'contacto', loadComponent: () => import('./contacto/contacto.component').then(m => m.ContactoComponent) },
-  { path: 'resume', loadComponent: () => import('./resume/resume.component').then(m => m.ResumeComponent) }
+  { path: 'resume', loadComponent: () => import('./resume/resume.component').then(m => m.ResumeComponent) },
+  // Direcciones desconocidas: volver al inicio en vez de mostrar una página vacía
+  { path: '**', redirectTo: '' }
 ];
 
 @NgModule({

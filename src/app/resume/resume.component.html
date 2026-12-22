@@ -1,20 +1,45 @@
 <div class="container">
-  <div class="row">
-    <div class="col-md-12 text-center">
-      <h1>Resumen</h1>
-    </div>
-  </div>
-  <div class="row">
-    <div class="col-md-12 mt-3 text-justify">
-      <p data-aos="fade-up">
-        A continuación, se presenta un resumen de mi experiencia profesional y
-        educativa.
-      </p>
-    </div>
-  </div>
-  <div class="row">
-    <div class="col-md-12">
-       
-    </div>
-  </div>
+  <h1 i18n="@@resume.title">Resume</h1>
+
+  <section>
+    <h2 i18n="@@resume.experience">Experience</h2>
+    <ol class="linea">
+      @for (empleo of experiencia; track empleo.inicio) {
+        <li data-aos="fade-up">
+          <p class="fechas">
+            <time [attr.datetime]="empleo.inicio | date: 'yyyy-MM'">{{ empleo.inicio | date: 'MMM y' }}</time> –
+            @if (empleo.fin) {
+              <time [attr.datetime]="empleo.fin | date: 'yyyy-MM'">{{ empleo.fin | date: 'MMM y' }}</time>
+            } @else {
+              <span i18n="@@resume.present">Present</span>
+            }
+          </p>
+          <h3>{{ empleo.puesto }}</h3>
+          <p class="empresa"><strong>{{ empleo.empresa }}</strong>@if (empleo.lugar) { · {{ empleo.lugar }} }</p>
+
+          @if (empleo.tareas.length) {
+            <ul class="tareas">
+              @for (tarea of empleo.tareas; track tarea) {
+                <li>{{ tarea }}</li>
+              }
+            </ul>
+          }
+
+          @if (empleo.tecnologias.length) {
+          <ul class="tecnologias" aria-label="Technologies" i18n-aria-label="@@technologies">
+            @for (tecnologia of empleo.tecnologias; track tecnologia) {
+              <li>{{ tecnologia }}</li>
+            }
+          </ul>
+          }
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section>
+    <h2 i18n="@@resume.education">Education</h2>
+    <h3 i18n="@@resume.degree">Computer Science Engineering</h3>
+    <p class="empresa" i18n="@@resume.university">Don Bosco University, El Salvador</p>
+  </section>
 </div>

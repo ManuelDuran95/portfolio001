@@ -5,13 +5,7 @@
       <span>Manuel Durán</span>
     </a>
 
-    <button type="button" class="boton-menu" [class.abierto]="abierto()" (click)="alternar()"
-      aria-controls="menu-principal" [attr.aria-expanded]="abierto()"
-      [attr.aria-label]="abierto() ? 'Cerrar menú' : 'Abrir menú'">
-      <span></span><span></span><span></span>
-    </button>
-
-    <nav id="menu-principal" aria-label="Principal" [class.abierto]="abierto()">
+    <nav id="menu-principal" aria-label="Main" i18n-aria-label="@@nav.label" [class.abierto]="abierto()">
       <ul>
         @for (enlace of enlaces; track enlace.ruta) {
           <li>
@@ -21,5 +15,28 @@
         }
       </ul>
     </nav>
+
+    <div class="acciones">
+      <a class="accion idioma" [href]="enlaceOtroIdioma" [attr.hreflang]="otroIdioma.codigo"
+        [attr.lang]="otroIdioma.codigo" [attr.aria-label]="otroIdioma.etiqueta">{{ otroIdioma.texto }}</a>
+
+      @if (tema.tema() === 'dark') {
+        <button type="button" class="accion tema" (click)="tema.alternar()"
+          aria-label="Switch to light theme" i18n-aria-label="@@theme.toLight">
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+        </button>
+      } @else {
+        <button type="button" class="accion tema" (click)="tema.alternar()"
+          aria-label="Switch to dark theme" i18n-aria-label="@@theme.toDark">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+      }
+
+      <button type="button" class="boton-menu" [class.abierto]="abierto()" (click)="alternar()"
+        aria-controls="menu-principal" [attr.aria-expanded]="abierto()"
+        aria-label="Menu" i18n-aria-label="@@nav.toggle">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>

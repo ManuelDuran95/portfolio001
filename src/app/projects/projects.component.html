@@ -1,64 +1,42 @@
 <div class="container">
-    <h1>Proyectos</h1>
-    <div class="row">
-        <div class="col-md-12 mt-3">
-            <p>
-                A continuación, se presentan algunos de los proyectos en los que he participado. Estos proyectos
-                abarcan diferentes áreas, desde el desarrollo de aplicaciones web hasta la implementación de
-                infraestructura en la nube.
-            </p>
+  <h1 i18n="@@projects.title">Projects</h1>
+  <p class="intro" i18n="@@projects.intro">A selection of academic projects and technical tests. My professional work is confidential, so here I show code I can share.</p>
 
+  <div class="rejilla">
+    @for (proyecto of proyectos; track proyecto.codigo) {
+      <article class="proyecto" data-aos="fade-up">
+        <p class="meta">{{ proyecto.contexto }} · {{ proyecto.estado }}</p>
+        <h2>{{ proyecto.nombre }}</h2>
+        <p>{{ proyecto.descripcion }}</p>
+
+        <ul class="destacados">
+          @for (destacado of proyecto.destacados; track destacado) {
+            <li>{{ destacado }}</li>
+          }
+        </ul>
+
+        @if (proyecto.reto) {
+          <p><strong i18n="@@projects.challenge">Challenge:</strong> {{ proyecto.reto }}</p>
+        }
+        <p><strong i18n="@@projects.role">My role:</strong> {{ proyecto.rol }}</p>
+
+        <ul class="tecnologias" aria-label="Technologies" i18n-aria-label="@@technologies">
+          @for (tecnologia of proyecto.tecnologias; track tecnologia) {
+            <li>{{ tecnologia }}</li>
+          }
+        </ul>
+
+        <div class="enlaces">
+          <a [href]="proyecto.codigo" target="_blank" rel="noopener noreferrer"
+            aria-label="View the code of {{ proyecto.nombre }} on GitHub (opens in a new tab)" i18n-aria-label="@@projects.codeLabel">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>&ngsp;<span i18n="@@projects.code">View code</span>
+          </a>
+          @if (proyecto.demo) {
+            <a [href]="proyecto.demo" target="_blank" rel="noopener noreferrer"
+              aria-label="View the demo of {{ proyecto.nombre }} (opens in a new tab)" i18n-aria-label="@@projects.demoLabel" i18n="@@projects.demo">View demo</a>
+          }
         </div>
-    <div class="card1" data-aos="fade-up">
-        <div class="col-md-12 mt-3">
-            <div class="card">
-                <img class="card-img-top" src="assets/img/card1.jpeg" alt="Card image cap">
-                <div class="card-body">
-                    <p>
-                      Lorem, ipsum dolor sit amet consectetur adipisicing elit. Earum atque beatae inventore et velit laudantium adipisci veniam, rem non error, enim sapiente debitis numquam ipsam ducimus nobis, consectetur nostrum similique. 
-                    </p>
-                </div>
-                <div class="card-footer">
-                    <p>footer ccard</p>
-
-                </div>
-            </div>
-
-</div>
-    </div>
-    <div class="card1" data-aos="fade-up">
-        <div class="col-md-12 mt-3">
-            <div class="card">
-                <img class="card-img-top" src="assets/img/card1.jpeg" alt="Card image cap">
-                <div class="card-body">
-                    <p>
-                      Lorem, ipsum dolor sit amet consectetur adipisicing elit. Earum atque beatae inventore et velit laudantium adipisci veniam, rem non error, enim sapiente debitis numquam ipsam ducimus nobis, consectetur nostrum similique. 
-                    </p>
-                </div>
-                <div class="card-footer">
-                    <p>footer ccard</p>
-
-                </div>
-            </div>
-
-</div>
-    </div>
-    <div class="card1" data-aos="fade-up">
-        <div class="col-md-12 mt-3">
-            <div class="card">
-                <img class="card-img-top" src="assets/img/card1.jpeg" alt="Card image cap">
-                <div class="card-body">
-                    <p>
-                      Lorem, ipsum dolor sit amet consectetur adipisicing elit. Earum atque beatae inventore et velit laudantium adipisci veniam, rem non error, enim sapiente debitis numquam ipsam ducimus nobis, consectetur nostrum similique. 
-                    </p>
-                </div>
-                <div class="card-footer">
-                    <p>footer ccard</p>
-
-                </div>
-            </div>
-
-</div>
-    </div>
-
+      </article>
+    }
+  </div>
 </div>

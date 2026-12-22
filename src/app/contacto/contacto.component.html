@@ -1,49 +1,53 @@
 <section class="contacto">
-  <h1>Contacto</h1>
-  <p class="intro">¿Tienes un proyecto o una propuesta? Escríbeme y te responderé por correo.</p>
+  <h1 i18n="@@contact.title">Contact</h1>
+  <p class="intro" i18n="@@contact.intro">Have a project or an opportunity in mind? Write to me and I will reply by email.</p>
 
   <form #form="ngForm" (ngSubmit)="enviarCorreo(form)" novalidate>
     <div class="campo">
-      <label for="name">Nombre</label>
+      <label for="name" i18n="@@contact.name">Name</label>
       <input type="text" id="name" name="name" autocomplete="name" maxlength="100"
         [(ngModel)]="datos.name" #name="ngModel" required pattern=".*\S.*"
         [attr.aria-invalid]="name.invalid && name.touched" aria-describedby="name-error">
-      <small id="name-error" class="error">@if (name.invalid && name.touched) { Escribe tu nombre. }</small>
+      <small id="name-error" class="error">@if (name.invalid && name.touched) { <span i18n="@@contact.nameError">Enter your name.</span> }</small>
     </div>
 
     <div class="campo">
-      <label for="email">Tu correo electrónico</label>
+      <label for="email" i18n="@@contact.email">Your email</label>
       <input type="email" id="email" name="email" autocomplete="email" maxlength="254"
         [(ngModel)]="datos.email" #email="ngModel" required email
         [attr.aria-invalid]="email.invalid && email.touched" aria-describedby="email-error">
-      <small id="email-error" class="error">@if (email.invalid && email.touched) { Escribe un correo válido. }</small>
+      <small id="email-error" class="error">@if (email.invalid && email.touched) { <span i18n="@@contact.emailError">Enter a valid email address.</span> }</small>
     </div>
 
     <div class="campo">
-      <label for="subject">Asunto</label>
+      <label for="subject" i18n="@@contact.subject">Subject</label>
       <input type="text" id="subject" name="subject" maxlength="150"
         [(ngModel)]="datos.subject" #subject="ngModel" required pattern=".*\S.*"
         [attr.aria-invalid]="subject.invalid && subject.touched" aria-describedby="subject-error">
-      <small id="subject-error" class="error">@if (subject.invalid && subject.touched) { Escribe el asunto. }</small>
+      <small id="subject-error" class="error">@if (subject.invalid && subject.touched) { <span i18n="@@contact.subjectError">Enter a subject.</span> }</small>
     </div>
 
     <div class="campo">
-      <label for="message">Mensaje</label>
+      <label for="message" i18n="@@contact.message">Message</label>
       <textarea id="message" name="message" rows="6" maxlength="5000"
         [(ngModel)]="datos.message" #message="ngModel" required pattern="[\s\S]*\S[\s\S]*"
         [attr.aria-invalid]="message.invalid && message.touched" aria-describedby="message-error"></textarea>
-      <small id="message-error" class="error">@if (message.invalid && message.touched) { Escribe tu mensaje. }</small>
+      <small id="message-error" class="error">@if (message.invalid && message.touched) { <span i18n="@@contact.messageError">Enter your message.</span> }</small>
     </div>
 
     <button type="submit" [disabled]="estado() === 'enviando'">
-      {{ estado() === 'enviando' ? 'Enviando…' : 'Enviar mensaje' }}
+      @if (estado() === 'enviando') {
+        <ng-container i18n="@@contact.sending">Sending…</ng-container>
+      } @else {
+        <ng-container i18n="@@contact.send">Send message</ng-container>
+      }
     </button>
 
     <div class="resultado" role="status">
       @if (estado() === 'enviado') {
-        <p class="ok">¡Gracias! Tu mensaje se ha enviado.</p>
+        <p class="ok" i18n="@@contact.ok">Thank you! Your message has been sent.</p>
       } @else if (estado() === 'error') {
-        <p class="fallo">No se pudo enviar el mensaje. Inténtalo de nuevo en unos minutos.</p>
+        <p class="fallo" i18n="@@contact.fail">Your message could not be sent. Please try again in a few minutes.</p>
       }
     </div>
   </form>
