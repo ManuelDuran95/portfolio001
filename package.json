@@ -8,7 +8,9 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "start:es": "ng serve --configuration=es",
-    "i18n:extract": "ng extract-i18n --format=json --output-path=src/locale --out-file=messages.json"
+    "i18n:extract": "ng extract-i18n --format=json --output-path=src/locale --out-file=messages.json",
+    "build:pages": "ng build --base-href /portfolio001/ && node -e \"require('fs').copyFileSync('dist/portafolio001/browser/index.html','dist/portafolio001/browser/404.html')\"",
+    "deploy": "npm run build:pages && gh-pages -d dist/portafolio001/browser -b deployed"
   },
   "private": true,
   "dependencies": {
@@ -34,6 +36,7 @@
     "@angular/compiler-cli": "^22.3.4",
     "@angular/localize": "^22.3.4",
     "@types/jasmine": "~5.1.0",
+    "gh-pages": "^6.3.0",
     "istanbul-lib-instrument": "^6.0.3",
     "jasmine-core": "~5.1.0",
     "karma": "~6.4.0",
