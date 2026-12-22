@@ -5,16 +5,10 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { NavbarComponent } from './navbar/navbar.component';
 import { View1Component } from './view1/view1.component';
-import { ProjectsComponent } from './projects/projects.component';
-import { CvComponent } from './cv/cv.component';
-import { ContactoComponent } from './contacto/contacto.component';
-import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { NgxSpinnerModule } from 'ngx-spinner';
 import { SocialnetworksComponent } from './socialnetworks/socialnetworks.component';
 import { FooterComponent } from './footer/footer.component';
-import { FormsModule } from '@angular/forms';
-import { BioComponent } from './bio/bio.component';
-import { ResumeComponent } from './resume/resume.component';
+import { provideHttpClient } from '@angular/common/http';
 
 
 
@@ -23,23 +17,15 @@ import { ResumeComponent } from './resume/resume.component';
     AppComponent,
     NavbarComponent,
     View1Component,
-    ProjectsComponent,
-    CvComponent,
-    ContactoComponent,
     SocialnetworksComponent,
-    FooterComponent,
-    BioComponent,
-    ResumeComponent
+    FooterComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    BrowserAnimationsModule,
-    NgxSpinnerModule,
-    FormsModule
-    
+    NgxSpinnerModule
   ],
-  providers: [],
+  providers: [provideHttpClient()],
   bootstrap: [AppComponent],
   schemas:[CUSTOM_ELEMENTS_SCHEMA]
 })

@@ -1,4 +1,4 @@
-@import '../assets/colors.scss';
+@use '../assets/colors.scss' as *;
 .dr {
     display: block;
     // Add margin to create space below the div
@@ -9,7 +9,8 @@
 }
 .bloque1{
    
-    margin: 8vh auto;
+    // 64px de la barra fija + separación
+    margin: calc(64px + 2rem) auto 4rem;
     display: block;
   
     

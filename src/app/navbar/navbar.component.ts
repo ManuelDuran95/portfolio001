@@ -1,31 +1,49 @@
-import { Component } from '@angular/core';
-declare const $: any; // Declara la variable global $ para jQuery
+import { ChangeDetectionStrategy, Component, ElementRef, inject, signal } from '@angular/core';
+import { IsActiveMatchOptions } from '@angular/router';
 
 @Component({
   selector: 'app-navbar',
   templateUrl: './navbar.component.html',
-  styleUrl: './navbar.component.scss'
+  styleUrl: './navbar.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
+  host: {
+    '(document:keydown.escape)': 'cerrar()',
+    '(document:click)': 'cerrarSiEsFuera($event)'
+  }
 })
 export class NavbarComponent {
+  private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
 
-  show:boolean=true;
+  readonly abierto = signal(false);
 
-  hideMenu(){
-    
-    this.show=!this.show;
+  readonly enlaces = [
+    { ruta: '/', texto: 'Inicio' },
+    { ruta: '/projects', texto: 'Proyectos' },
+    { ruta: '/bio', texto: 'Bio' },
+    { ruta: '/resume', texto: 'Resume' },
+    { ruta: '/contacto', texto: 'Contacto' }
+  ];
 
+  // Ruta exacta, pero ignorando parámetros como ?fbclid=...
+  readonly coincidencia: IsActiveMatchOptions = {
+    paths: 'exact',
+    queryParams: 'ignored',
+    matrixParams: 'ignored',
+    fragment: 'ignored'
+  };
+
+  alternar() {
+    this.abierto.update(abierto => !abierto);
   }
 
-  // Ejemplo en tu componente
-elementoActivo: string = 'inicio';  // Inicializa la propiedad
+  cerrar() {
+    this.abierto.set(false);
+  }
 
-seleccionarElemento(elemento: string) {
-  this.elementoActivo = elemento;
-  // Aquí puedes realizar otras acciones necesarias cuando se selecciona un elemento
-}
-cerrarNAV(){
-  console.log("fsds")
-}
- 
-
+  cerrarSiEsFuera(event: Event) {
+    if (!this.host.nativeElement.contains(event.target as Node)) {
+      this.cerrar();
+    }
+  }
 }

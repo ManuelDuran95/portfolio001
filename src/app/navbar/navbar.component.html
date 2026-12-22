@@ -1,18 +1,25 @@
-<header >
-  <ul class="list1">
-    
-    <li><a routerLink="/" (click)="seleccionarElemento('inicio')"><h1><i class="fa-brands fa-dev"></i> | Manuel Duran</h1></a></li>
-  </ul>
-  <nav [ngClass]="{'ocultarBtn': show===true}" >
-    <ul>
-      <li [ngClass]="{'elemento-activo': elementoActivo === 'inicio'}"><a (click)="seleccionarElemento('inicio'); hideMenu()" routerLink="/">Inicio</a></li>
-      <li [ngClass]="{'elemento-activo': elementoActivo === 'proyectos'}"><a (click)="seleccionarElemento('proyectos') ; hideMenu()" routerLink="/projects" >Proyectos</a></li>
-      <li [ngClass]="{'elemento-activo': elementoActivo === 'CV'}"><a (click)="seleccionarElemento('CV'); hideMenu()" routerLink="/bio" >Bio</a></li>
-      <li [ngClass]="{'elemento-activo': elementoActivo === 'resume'}"><a (click)="seleccionarElemento('resume'); hideMenu()" routerLink="/resume">Resume</a></li>
-      <li [ngClass]="{'elemento-activo': elementoActivo === 'contacto'}"><a (click)="seleccionarElemento('contacto'); hideMenu()" routerLink="/contacto">Cotacto</a></li>
-    </ul>
-  </nav>
-  <span  class="btnCerrar"  (click)="hideMenu()">
-    <i class="fa-solid fa-bars"></i>
-  </span>
+<header>
+  <div class="barra">
+    <a class="marca" routerLink="/" (click)="cerrar()">
+      <i class="fa-brands fa-dev" aria-hidden="true"></i>
+      <span>Manuel Durán</span>
+    </a>
+
+    <button type="button" class="boton-menu" [class.abierto]="abierto()" (click)="alternar()"
+      aria-controls="menu-principal" [attr.aria-expanded]="abierto()"
+      [attr.aria-label]="abierto() ? 'Cerrar menú' : 'Abrir menú'">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="menu-principal" aria-label="Principal" [class.abierto]="abierto()">
+      <ul>
+        @for (enlace of enlaces; track enlace.ruta) {
+          <li>
+            <a [routerLink]="enlace.ruta" routerLinkActive="activo" [routerLinkActiveOptions]="coincidencia"
+              ariaCurrentWhenActive="page" (click)="cerrar()">{{ enlace.texto }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
 </header>

@@ -1,22 +1,18 @@
 import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
-import { ProjectsComponent } from './projects/projects.component';
+import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 import { View1Component } from './view1/view1.component';
-import { CvComponent } from './cv/cv.component';
-import { ContactoComponent } from './contacto/contacto.component';
-import { BioComponent } from './bio/bio.component';
-import { ResumeComponent } from './resume/resume.component';
 
 const routes: Routes = [
-  {path:'projects', component: ProjectsComponent},
-  {path:'', component: View1Component},
-  {path:'bio', component: BioComponent },
-  {path:'contacto', component: ContactoComponent},
-  {path:'resume', component: ResumeComponent}
+  { path: '', component: View1Component },
+  { path: 'projects', loadComponent: () => import('./projects/projects.component').then(m => m.ProjectsComponent) },
+  { path: 'bio', loadComponent: () => import('./bio/bio.component').then(m => m.BioComponent) },
+  { path: 'contacto', loadComponent: () => import('./contacto/contacto.component').then(m => m.ContactoComponent) },
+  { path: 'resume', loadComponent: () => import('./resume/resume.component').then(m => m.ResumeComponent) }
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  // Las páginas se descargan aparte, en segundo plano tras la carga inicial
+  imports: [RouterModule.forRoot(routes, { preloadingStrategy: PreloadAllModules })],
   exports: [RouterModule]
 })
 export class AppRoutingModule { }

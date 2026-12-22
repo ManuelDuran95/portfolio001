@@ -1,152 +1,119 @@
-@import '../../assets/colors.scss';
+@use '../../assets/colors.scss' as *;
 
 header {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 8vh;
+  inset: 0 0 auto;
   z-index: 1000;
-
-}
-header h1 {
-  position: fixed;
-  top: 1vh;
-  font-weight: bold;
-}
-
-/* Resetear estilos de la lista y quitar estilos de viñetas */
-ul.list1 {
-  list-style: none;
   padding: 0;
+  background: rgba($color-fondo, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1140px;
+  height: 64px;
+  margin: auto;
+  padding: 0 1rem;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid $color-titulos;
+  outline-offset: 2px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+
+  i { color: $color-titulos; }
+}
+
+ul {
+  display: flex;
+  gap: 0.25rem;
   margin: 0;
-  display: flex; /* Hacer que los elementos se alineen en línea */
-}
-
-/* Alinear elementos horizontalmente */
-ul.list1 li {
-  display: inline-block; /* Hacer que los elementos de la lista se muestren en línea */
-  margin-right: 10px; /* Ajustar el espaciado entre elementos según sea necesario */
-}
-
-/* Opcional: Estilo para el logo2img */
-ul.list1 li img.logo2img {
-  max-width: 100%; /* Ajustar el tamaño máximo de la imagen */
-  height: auto; /* Hacer que la altura de la imagen sea automática */
-}
-header ul li a {
-  padding: 0.75em 1em;
-
-  text-decoration: none;
-  color: $color-titulos;
-  font-weight: bold;
-}
-
-nav {
-  position: fixed;
-  background: rgba(0, 0, 0, 0.8);
-  top: 0;
-  width: 75%;
-  left: 25%;
-  right: 0vw;
-  bottom: 0;
-  z-index: 1000;
-}
-nav ul {
-  list-style: none;
   padding: 0;
-  margin: 10% auto;
-  width: 80%;
+  list-style: none;
 }
-nav ul li a {
+
+nav a {
   display: block;
-  padding: 0.75em 1em;
+  padding: 0.5rem 1rem;
+  color: $color-parrafo;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-radius: 999px;
+  transition: color 0.2s, background 0.2s;
 
-  text-decoration: none;
-  color: $color-subtitulos;
-  font-weight: bold;
+  &:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  &.activo {
+    color: #fff;
+    background: rgba($color-titulos, 0.28);
+  }
 }
-.btnCerrar {
-  position: fixed;
-  top: 1%;
-  right: 2%;
-  z-index: 1000;
-  float: right;
-  font-size: 2em;
-}
-.ocultarBtn {
+
+.boton-menu {
   display: none;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+
+  span {
+    display: block;
+    height: 2px;
+    margin: 5px 0;
+    background: #fff;
+    transition: transform 0.25s, opacity 0.25s;
+  }
+
+  &.abierto span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  &.abierto span:nth-child(2) { opacity: 0; }
+  &.abierto span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 }
 
-@media (min-width: 700px) {
-  header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: fit-content;
-  }
-  header ul li a {
-    display: block;
-    padding: 0.75em 1em;
-  
-    text-decoration: none;
-    color: $color-subtitulos;
-    font-weight: bold;
-  }
+@media (max-width: 767.98px) {
+  .boton-menu { display: block; }
+
   nav {
-    position: fixed;
-    background: none;
-    width: auto;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 0.75rem 1rem 1rem;
+    background: $color-fondo;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    // visibility saca los enlaces cerrados del orden de tabulación
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+
+    &.abierto {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+    }
   }
 
-  nav ul {
-    position: fixed;
-    display: flex;
-    margin: 0;
-    width: auto;
-    right: 10%;
-  }
-  nav ul li {
-    margin: 0;
-  }
-  nav ul li a {
-    padding: 0.5em 1em;
+  ul { flex-direction: column; }
+  nav a { padding: 0.8rem 1rem; border-radius: 10px; }
+}
 
-    position: relative;
-    top: 1vh;
-  }
-  nav ul li a:hover {
-    border-bottom: 4px solid #fff;
-  }
-
-  .btnCerrar {
-    display: none;
-  }
-  .ocultarBtn {
-    display: block;
-  }
-  /* Resetear estilos de la lista y quitar estilos de viñetas */
-  ul.list1 {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex; /* Hacer que los elementos se alineen en línea */
-  }
-
-  /* Alinear elementos horizontalmente */
-  ul.list1 li {
-    display: inline-block; /* Hacer que los elementos de la lista se muestren en línea */
-    margin-right: 10px; /* Ajustar el espaciado entre elementos según sea necesario */
-  }
-
-  /* Opcional: Estilo para el logo2img */
-  ul.list1 li img.logo2img {
-    max-width: 100%; /* Ajustar el tamaño máximo de la imagen */
-    height: auto; /* Hacer que la altura de la imagen sea automática */
-  }
-  .elemento-activo{
-    background: #dff;
-    
-  }
+@media (prefers-reduced-motion: reduce) {
+  nav, nav a, .boton-menu span { transition: none; }
 }
