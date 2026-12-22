@@ -1,7 +1,6 @@
 {
   "locale": "es",
   "translations": {
-    "app.loading": "Cargando...",
     "bio.title": "Bio",
     "bio.lead": "Soy Manuel Durán, desarrollador de software de El Salvador. Creo aplicaciones web con Java y Angular, y conozco la infraestructura en la nube sobre la que funcionan.",
     "bio.workTitle": "Qué hago",

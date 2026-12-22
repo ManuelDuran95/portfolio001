@@ -38,7 +38,7 @@
 }
 
 body {
-  font-family: 'EBGaramond';
+  font-family: 'EBGaramond', Georgia, serif;
   margin: 0;
   padding: 0;
   background-color: $color-fondo;
@@ -71,6 +71,12 @@ header h1{
   margin: 0;
   top: 0;
 }
+.icono {
+  flex: none;
+  width: auto;
+  height: 1em;
+}
+
 .cta {
   display: flex;
   flex-wrap: wrap;
@@ -125,20 +131,13 @@ main p{
   background-color: #555; /* Change to your desired thumb color on hover */
 }
 
-@font-face {
-  font-family: 'EBGaramond';
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url("assets/fonts/EBGaramond-VariableFont_wght.ttf") format("truetype");
-}
-
+// La variante normal de EBGaramond está en index.html, para precargarla
 @font-face {
   font-family: 'EBGaramond';
   font-style: italic;
   font-weight: 400 800;
   font-display: swap;
-  src: url("assets/fonts/EBGaramond-Italic-VariableFont_wght.ttf") format("truetype");
+  src: url("assets/fonts/EBGaramond-Italic-latin.woff2") format("woff2");
 }
 
 @font-face {

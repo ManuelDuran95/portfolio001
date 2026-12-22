@@ -1,7 +1,6 @@
 {
   "locale": "en-US",
   "translations": {
-    "app.loading": "Loading...",
     "bio.title": "Bio",
     "bio.lead": "I'm Manuel Durán, a software developer from El Salvador. I build web applications with Java and Angular, and I know the cloud infrastructure they run on.",
     "bio.workTitle": "What I do",

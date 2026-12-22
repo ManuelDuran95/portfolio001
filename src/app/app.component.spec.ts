@@ -1,6 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { RouterModule, provideRouter } from '@angular/router';
-import { NgxSpinnerModule } from 'ngx-spinner';
 import { AppComponent } from './app.component';
 import { FooterComponent } from './footer/footer.component';
 import { NavbarComponent } from './navbar/navbar.component';
@@ -8,7 +7,7 @@ import { NavbarComponent } from './navbar/navbar.component';
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RouterModule, NgxSpinnerModule],
+      imports: [RouterModule],
       declarations: [AppComponent, NavbarComponent, FooterComponent],
       providers: [provideRouter([])]
     }).compileComponents();

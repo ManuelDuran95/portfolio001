@@ -5,7 +5,6 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { NavbarComponent } from './navbar/navbar.component';
 import { View1Component } from './view1/view1.component';
-import { NgxSpinnerModule } from 'ngx-spinner';
 import { SocialnetworksComponent } from './socialnetworks/socialnetworks.component';
 import { FooterComponent } from './footer/footer.component';
 import { provideHttpClient } from '@angular/common/http';
@@ -22,8 +21,7 @@ import { provideHttpClient } from '@angular/common/http';
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule,
-    NgxSpinnerModule
+    AppRoutingModule
   ],
   providers: [provideHttpClient()],
   bootstrap: [AppComponent],

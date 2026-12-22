@@ -43,14 +43,16 @@
                 "input": "src/assets",
                 "output": "assets",
                 "ignore": [
-                  "img/logo1.png"
+                  "img/logo1.png",
+                  "img/dev.jpg",
+                  "img/foto2.jpg",
+                  "fonts/**/*.ttf"
                 ]
               }
             ],
             "styles": [
               "node_modules/bootstrap/dist/css/bootstrap-reboot.min.css",
               "src/styles.scss",
-              "node_modules/ngx-spinner/animations/ball-scale-multiple.css",
               "node_modules/aos/dist/aos.css"
             ],
             "scripts": [],
